@@ -22,6 +22,30 @@ pub fn total_packages(package_readout: &PackageReadout, skip_slow: bool) -> usiz
 }
 
 /// Fallbacks for package managers libmacchina cannot count on Linux
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct ZetaCounts {
+    pub constructs: usize,
+    pub dependents: usize,
+}
+
+pub fn zeta_counts() -> ZetaCounts {
+    if !check_if_command_exists("zeta") {
+        return ZetaCounts::default();
+    }
+
+    let zeta_state = env::var("ZETA_STATE").unwrap_or_else(|_| "/var/db/zeta".to_string());
+
+    let constructs = glob(&format!("{zeta_state}/constructs/*/"))
+        .map(|paths| paths.flatten().count())
+        .unwrap_or(0);
+
+    let dependents = glob(&format!("{zeta_state}/dependents/*/"))
+        .map(|paths| paths.flatten().count())
+        .unwrap_or(0);
+
+    ZetaCounts { constructs, dependents }
+}
+
 fn fallback_packages(counts: &[(PackageManager, usize)], skip_slow: bool) -> usize {
     let has_rpm = counts.iter().any(|(m, _)| matches!(m, PackageManager::Rpm));
     let has_opkg = counts
@@ -61,7 +85,10 @@ fn fallback_packages(counts: &[(PackageManager, usize)], skip_slow: bool) -> usi
             total += files.count();
         }
     }
-
+    // zeta: both registries from zeta_counts(); ZETA_STATE is honored
+    // there, and the empty zeta install case short-circuits to zeros.
+    let zeta = zeta_counts();
+    total += zeta.constructs + zeta.dependents;
     total
 }
 
