@@ -13,6 +13,7 @@ celos
 centos
 crystallinux
 dahlia
+daras
 debian
 devuan
 dietpi
@@ -28,6 +29,7 @@ gentoo
 gnu
 guix
 haiku
+haliadesys
 hydroOS
 hyperbola
 iglunix
@@ -63,6 +65,7 @@ steamos
 solaris
 ubuntu
 vanilla
+visnux
 void
 vylen
 windows
