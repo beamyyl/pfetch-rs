@@ -61,6 +61,7 @@ rocky
 serenityos
 slackware
 solus
+somano
 steamos
 solaris
 ubuntu

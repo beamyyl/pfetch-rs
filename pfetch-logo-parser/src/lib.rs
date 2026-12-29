@@ -108,7 +108,8 @@ impl Display for Logo {
 
 fn logo_regex() -> &'static Regex {
     static LOGO_REGEX: OnceLock<Regex> = OnceLock::new();
-    LOGO_REGEX.get_or_init(|| Regex::new(r"^\(?(.*)\)[\s\S]*read_ascii *(\d+)?").unwrap())
+    LOGO_REGEX
+        .get_or_init(|| Regex::new(r"^\(?(.*)\)[\s\S]*read_ascii *(\d+)?(?: +(\d+))?").unwrap())
 }
 
 fn unescape(input: &str) -> String {
@@ -142,7 +143,13 @@ pub fn try_parse_logo(input: &str) -> Result<Option<(bool, Logo)>, String> {
             .map_err(|_| format!("Invalid color: {}", color.as_str()))?,
         None => 7,
     };
-    let secondary_color = primary_color % 8 + 1;
+    let secondary_color = match groups.get(3) {
+        Some(color) => color
+            .as_str()
+            .parse::<u8>()
+            .map_err(|_| format!("Invalid color: {}", color.as_str()))?,
+        None => primary_color % 8 + 1,
+    };
     let logo = input
         .split_once("EOF\n")
         .ok_or_else(|| {

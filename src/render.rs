@@ -119,6 +119,9 @@ fn render(info: &[InfoLine], logo: &Logo, logo_enabled: bool, config: &Config) -
 
         if config.color {
             if let Some(color) = line_color {
+                if !text.is_empty() {
+                    output.push_str(bold);
+                }
                 let _ = write!(output, "{color}");
             }
         }

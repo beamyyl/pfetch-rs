@@ -189,6 +189,9 @@ Generated using `./tools/render_all.sh`, powered by [typst](https://typst.app)
 ## solus
 <img src="./assets/logos/solus.svg" width="230">
 
+## somano
+<img src="./assets/logos/somano.svg" width="230">
+
 ## steamos
 <img src="./assets/logos/steamos.svg" width="230">
 
